@@ -6,16 +6,19 @@
   <title>Portfolio — Januarta</title>
   <style>
     :root {
-      --bg-0: #040814;
-      --bg-1: #070f24;
-      --card: rgba(12, 23, 50, 0.78);
-      --card-hover: rgba(18, 34, 74, 0.92);
-      --border: rgba(96, 165, 250, 0.22);
-      --text: #f8fafc;
+      --bg-0: #030712;
+      --bg-1: #07132b;
+      --glass: rgba(11, 24, 56, 0.72);
+      --glass-strong: rgba(14, 30, 68, 0.84);
+      --glass-hover: rgba(20, 42, 92, 0.9);
+      --glass-border: rgba(96, 165, 250, 0.28);
+      --glass-highlight: rgba(147, 197, 253, 0.14);
+      --text-sharp: #f8fafc;
+      --text-sub: #cbd5e1;
       --muted: #94a3b8;
       --blue: #3b82f6;
       --blue-bright: #60a5fa;
-      --blue-glow: rgba(59, 130, 246, 0.35);
+      --blue-glow: rgba(59, 130, 246, 0.36);
     }
 
     * {
@@ -31,13 +34,15 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 18% 12%, rgba(37, 99, 235, 0.22), transparent 42%),
-        radial-gradient(circle at 82% 28%, rgba(59, 130, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 16% 10%, rgba(37, 99, 235, 0.28), transparent 44%),
+        radial-gradient(circle at 84% 26%, rgba(56, 189, 248, 0.16), transparent 46%),
         linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
-      color: var(--text);
+      color: var(--text-sharp);
       line-height: 1.65;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     /* Subtle starfield overlay */
@@ -47,11 +52,22 @@
       pointer-events: none;
       background-image:
         radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.45), transparent),
-        radial-gradient(1px 1px at 34% 64%, rgba(147, 197, 253, 0.4), transparent),
+        radial-gradient(1px 1px at 34% 64%, rgba(147, 197, 253, 0.42), transparent),
         radial-gradient(1.5px 1.5px at 68% 24%, rgba(255, 255, 255, 0.35), transparent),
         radial-gradient(1px 1px at 84% 72%, rgba(147, 197, 253, 0.45), transparent),
         radial-gradient(1.2px 1.2px at 52% 86%, rgba(255, 255, 255, 0.3), transparent);
       z-index: 0;
+    }
+
+    /* Grain Texture Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: overlay;
+      z-index: 300;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
     .container {
@@ -59,6 +75,106 @@
       z-index: 1;
       width: min(1140px, 92%);
       margin: 0 auto;
+    }
+
+    /* Keep text crisp inside glass elements */
+    .glass-box,
+    .badge-card,
+    .player-card,
+    .proj-card,
+    .stack-card,
+    .stat-card,
+    .pill-nav {
+      position: relative;
+    }
+
+    .glass-box > *,
+    .badge-card > *,
+    .player-card > *,
+    .proj-card > *,
+    .stack-card > *,
+    .stat-card > * {
+      position: relative;
+      z-index: 1;
+      filter: none;
+    }
+
+    /* Entrance & Scroll Reveal Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .nav-wrapper {
+      opacity: 0;
+      transform: translateY(-14px);
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.entered .nav-wrapper {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.entered .hero-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.entered .hero-stagger[data-delay="1"] { transition-delay: 0.08s; }
+    body.entered .hero-stagger[data-delay="2"] { transition-delay: 0.16s; }
+    body.entered .hero-stagger[data-delay="3"] { transition-delay: 0.24s; }
+    body.entered .hero-stagger[data-delay="4"] { transition-delay: 0.32s; }
+
+    body.entered .lanyard-wrap {
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both, floatSoft 4.5s ease-in-out 1s infinite;
+    }
+
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    [data-reveal].revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-wrapper,
+      .hero-stagger,
+      [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      body.entered .lanyard-wrap {
+        animation: none !important;
+      }
     }
 
     /* Preloader */
@@ -123,17 +239,18 @@
       gap: 6px;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(8, 15, 34, 0.86);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      background: rgba(8, 18, 42, 0.76);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 14px 34px rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .pill-nav a {
-      color: var(--muted);
+      color: var(--text-sub);
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       padding: 7px 16px;
       border-radius: 999px;
       transition: all 0.2s ease;
@@ -141,17 +258,17 @@
 
     .pill-nav a:hover,
     .pill-nav a.active {
-      color: #fff;
-      background: rgba(59, 130, 246, 0.25);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #ffffff;
+      background: rgba(59, 130, 246, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.42);
     }
 
     .sound-toggle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      background: rgba(59, 130, 246, 0.14);
       color: var(--blue-bright);
       cursor: pointer;
       display: grid;
@@ -173,6 +290,7 @@
       line-height: 1.08;
       font-weight: 800;
       margin-bottom: 12px;
+      color: var(--text-sharp);
     }
 
     .hero-title .accent {
@@ -183,7 +301,7 @@
     .typing-line {
       font-size: 1.25rem;
       font-weight: 700;
-      color: #cbd5e1;
+      color: var(--text-sub);
       min-height: 34px;
       margin-bottom: 18px;
     }
@@ -194,7 +312,7 @@
     }
 
     .hero-desc {
-      color: var(--muted);
+      color: var(--text-sub);
       max-width: 560px;
       margin-bottom: 24px;
       font-size: 0.98rem;
@@ -214,7 +332,7 @@
       gap: 8px;
       padding: 11px 20px;
       border-radius: 10px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.92rem;
       text-decoration: none;
       border: 1px solid transparent;
@@ -224,7 +342,7 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--blue), #2563eb);
-      color: #fff;
+      color: #ffffff;
       box-shadow: 0 8px 24px var(--blue-glow);
     }
 
@@ -234,13 +352,16 @@
     }
 
     .btn-secondary {
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--text);
-      border-color: var(--border);
+      background: var(--glass);
+      color: var(--text-sharp);
+      border-color: var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .btn-secondary:hover {
       border-color: var(--blue-bright);
+      background: var(--glass-hover);
     }
 
     .find-me-row {
@@ -249,6 +370,7 @@
       gap: 12px;
       color: var(--muted);
       font-size: 0.8rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
     }
 
@@ -264,9 +386,11 @@
       display: grid;
       place-items: center;
       text-decoration: none;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
+      color: var(--text-sharp);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       font-size: 0.85rem;
       font-weight: 700;
       transition: 0.2s ease;
@@ -278,7 +402,7 @@
       transform: translateY(-2px);
     }
 
-    /* Lanyard ID Card */
+    /* Lanyard ID Card (Glassmorphism) */
     .lanyard-wrap {
       display: flex;
       flex-direction: column;
@@ -298,7 +422,7 @@
       width: 26px;
       height: 12px;
       border-radius: 4px;
-      background: #94a3b8;
+      background: #cbd5e1;
       margin-bottom: -4px;
       z-index: 2;
     }
@@ -307,9 +431,11 @@
       width: 265px;
       border-radius: 20px;
       padding: 18px;
-      background: linear-gradient(160deg, rgba(23, 43, 89, 0.92), rgba(8, 16, 36, 0.96));
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(155deg, rgba(24, 52, 112, 0.72), rgba(8, 18, 42, 0.84));
+      border: 1px solid rgba(147, 197, 253, 0.36);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 50px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       transform-style: preserve-3d;
       transition: transform 0.12s ease;
     }
@@ -329,8 +455,8 @@
       height: 210px;
       border-radius: 14px;
       object-fit: cover;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.25);
       margin-bottom: 14px;
     }
 
@@ -338,20 +464,22 @@
       font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: 0.4px;
+      color: var(--text-sharp);
     }
 
     .badge-role {
-      color: var(--muted);
+      color: var(--text-sub);
       font-size: 0.82rem;
       margin-bottom: 12px;
     }
 
     .badge-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(147, 197, 253, 0.18);
       padding-top: 10px;
       display: flex;
       justify-content: space-between;
       font-size: 0.72rem;
+      font-weight: 600;
       color: var(--blue-bright);
       letter-spacing: 1px;
     }
@@ -366,6 +494,7 @@
       font-size: clamp(2rem, 4vw, 2.8rem);
       font-weight: 800;
       margin-bottom: 36px;
+      color: var(--text-sharp);
     }
 
     .about-top {
@@ -381,6 +510,7 @@
       font-weight: 800;
       line-height: 1.18;
       margin-bottom: 16px;
+      color: var(--text-sharp);
     }
 
     .about-greet span {
@@ -394,24 +524,27 @@
       height: 320px;
       object-fit: cover;
       border-radius: 20px;
-      border: 1px solid var(--border);
-      background: var(--card);
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
       margin-inline: auto;
       display: block;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
     }
 
     .about-bio p {
-      color: var(--muted);
+      color: var(--text-sub);
       margin-bottom: 14px;
       font-size: 0.95rem;
     }
 
     .glass-box {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 38px rgba(0, 0, 0, 0.35);
       border-radius: 18px;
       padding: 22px;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
     }
 
     .info-grid-2 {
@@ -425,6 +558,7 @@
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 14px;
+      color: var(--text-sharp);
     }
 
     .item-row {
@@ -433,8 +567,8 @@
       align-items: center;
       padding: 12px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(15, 34, 76, 0.55);
+      border: 1px solid rgba(147, 197, 253, 0.14);
       margin-bottom: 10px;
     }
 
@@ -442,12 +576,16 @@
       margin-bottom: 0;
     }
 
+    .item-row strong {
+      color: var(--text-sharp);
+    }
+
     .item-icon {
       width: 44px;
       height: 44px;
       border-radius: 10px;
-      background: rgba(59, 130, 246, 0.16);
-      border: 1px solid var(--border);
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid var(--glass-border);
       display: grid;
       place-items: center;
       font-weight: 700;
@@ -457,7 +595,7 @@
 
     .item-row small {
       display: block;
-      color: var(--muted);
+      color: var(--text-sub);
       font-size: 0.82rem;
     }
 
@@ -468,8 +606,11 @@
     }
 
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 14px 32px rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
       border-radius: 16px;
       padding: 20px;
       display: flex;
@@ -480,6 +621,7 @@
     .stat-card small {
       color: var(--muted);
       font-size: 0.75rem;
+      font-weight: 700;
       letter-spacing: 0.06em;
       display: block;
     }
@@ -502,6 +644,7 @@
       font-weight: 800;
       line-height: 1.12;
       margin-bottom: 16px;
+      color: var(--text-sharp);
     }
 
     .music-quote span {
@@ -510,8 +653,11 @@
     }
 
     .player-card {
-      background: linear-gradient(160deg, rgba(20, 36, 76, 0.92), rgba(9, 17, 38, 0.96));
-      border: 1px solid var(--border);
+      background: linear-gradient(155deg, rgba(22, 48, 104, 0.76), rgba(9, 20, 46, 0.88));
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 20px 44px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-radius: 20px;
       padding: 22px;
     }
@@ -527,11 +673,12 @@
       width: 72px;
       height: 72px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #0f172a);
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      border: 1px solid rgba(147, 197, 253, 0.3);
       display: grid;
       place-items: center;
       font-weight: 800;
-      color: #fff;
+      color: #ffffff;
       flex-shrink: 0;
     }
 
@@ -553,14 +700,16 @@
       align-items: center;
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(15, 34, 76, 0.55);
+      border: 1px solid rgba(147, 197, 253, 0.12);
+      color: var(--text-sharp);
       cursor: pointer;
       font-size: 0.9rem;
     }
 
     .track-row.playing {
-      background: rgba(59, 130, 246, 0.22);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(59, 130, 246, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.42);
     }
 
     /* Portfolio Tabs & Cards */
@@ -575,9 +724,11 @@
     .tab-pill {
       padding: 10px 20px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-sub);
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
@@ -586,7 +737,7 @@
 
     .tab-pill.active {
       background: linear-gradient(135deg, var(--blue), #2563eb);
-      color: #fff;
+      color: #ffffff;
       border-color: transparent;
       box-shadow: 0 8px 20px var(--blue-glow);
     }
@@ -597,6 +748,7 @@
 
     .tab-content.active {
       display: block;
+      animation: fadeSlideUp 0.4s ease;
     }
 
     .cards-3 {
@@ -606,27 +758,33 @@
     }
 
     .proj-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 16px 36px rgba(0, 0, 0, 0.36);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .proj-card:hover {
       transform: translateY(-4px);
       border-color: var(--blue-bright);
+      background: var(--glass-hover);
     }
 
     .proj-media {
       height: 170px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(15, 23, 42, 0.95));
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(10, 22, 52, 0.92));
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      color: var(--text-sharp);
+      font-weight: 700;
     }
 
     .proj-media img {
@@ -643,8 +801,12 @@
       flex: 1;
     }
 
+    .proj-body h3 {
+      color: var(--text-sharp);
+    }
+
     .proj-body p {
-      color: var(--muted);
+      color: var(--text-sub);
       font-size: 0.9rem;
       flex: 1;
     }
@@ -656,12 +818,16 @@
     }
 
     .stack-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: 16px;
       padding: 22px 14px;
       text-align: center;
       font-weight: 700;
+      color: var(--text-sharp);
       transition: 0.2s ease;
     }
 
@@ -675,7 +841,8 @@
       height: 44px;
       margin: 0 auto 10px;
       border-radius: 12px;
-      background: rgba(59, 130, 246, 0.16);
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.25);
       color: var(--blue-bright);
       display: grid;
       place-items: center;
@@ -689,6 +856,7 @@
 
     .project-detail-view.active {
       display: block;
+      animation: fadeSlideUp 0.4s ease;
     }
 
     .detail-top-bar {
@@ -696,7 +864,7 @@
       align-items: center;
       gap: 14px;
       margin-bottom: 24px;
-      color: var(--muted);
+      color: var(--text-sub);
       font-size: 0.9rem;
     }
 
@@ -717,18 +885,20 @@
     .tech-tag {
       padding: 6px 12px;
       border-radius: 8px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid var(--border);
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid var(--glass-border);
       color: var(--blue-bright);
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .detail-preview {
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--card);
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       min-height: 280px;
       display: grid;
       place-items: center;
@@ -751,7 +921,8 @@
     label {
       display: block;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--text-sharp);
       margin-top: 12px;
       margin-bottom: 4px;
     }
@@ -761,11 +932,16 @@
       width: 100%;
       padding: 11px 14px;
       border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(5, 10, 24, 0.8);
-      color: var(--text);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      background: rgba(6, 15, 36, 0.78);
+      color: var(--text-sharp);
       font-family: inherit;
       font-size: 0.92rem;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
     }
 
     input:focus,
@@ -786,10 +962,10 @@
       align-items: center;
       padding: 12px 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(15, 34, 76, 0.55);
+      border: 1px solid rgba(147, 197, 253, 0.16);
       text-decoration: none;
-      color: var(--text);
+      color: var(--text-sharp);
     }
 
     .social-row:hover {
@@ -805,14 +981,16 @@
     .comment-card {
       padding: 14px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(15, 34, 76, 0.55);
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      animation: fadeSlideUp 0.35s ease;
     }
 
     .comment-head {
       display: flex;
       justify-content: space-between;
       font-size: 0.85rem;
+      color: var(--text-sharp);
       margin-bottom: 6px;
     }
 
@@ -823,9 +1001,12 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
       padding: 44px 0 36px;
       margin-top: 40px;
+      background: rgba(6, 14, 34, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .footer-grid {
@@ -842,7 +1023,7 @@
     }
 
     .footer-links a {
-      color: var(--muted);
+      color: var(--text-sub);
       text-decoration: none;
       font-size: 0.9rem;
     }
@@ -858,8 +1039,8 @@
       flex-wrap: wrap;
       gap: 12px;
       padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--muted);
+      border-top: 1px solid rgba(147, 197, 253, 0.12);
+      color: var(--text-sub);
       font-size: 0.85rem;
     }
 
@@ -888,6 +1069,7 @@
 </head>
 <body>
   <div class="stars"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- Preloader -->
   <div class="preloader" id="preloader">
@@ -913,16 +1095,16 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
       <div>
-        <h1 class="hero-title" id="heroHeading">Welcome to<br /><span class="accent">My Portfolio</span></h1>
-        <div class="typing-line"><span id="typingText"></span></div>
-        <p class="hero-desc" id="heroDesc"></p>
+        <h1 class="hero-title hero-stagger" data-delay="1" id="heroHeading">Welcome to<br /><span class="accent">My Portfolio</span></h1>
+        <div class="typing-line hero-stagger" data-delay="2"><span id="typingText"></span></div>
+        <p class="hero-desc hero-stagger" data-delay="3" id="heroDesc"></p>
 
-        <div class="hero-btns">
+        <div class="hero-btns hero-stagger" data-delay="4">
           <a href="#portfolio" class="btn btn-primary">Lihat Projek →</a>
           <a href="#contact" class="btn btn-secondary">Hubungi Saya ✉</a>
         </div>
 
-        <div class="find-me-row">
+        <div class="find-me-row hero-stagger" data-delay="4">
           <span>FIND ME</span>
           <div class="icon-links" id="heroSocials"></div>
         </div>
@@ -950,52 +1132,52 @@
 
     <!-- About Section -->
     <section class="section" id="about">
-      <h2 class="section-heading">About Me</h2>
+      <h2 class="section-heading" data-reveal>About Me</h2>
 
       <div class="about-top">
-        <div>
+        <div data-reveal style="--reveal-delay: 0.06s;">
           <h3 class="about-greet" id="aboutGreet"></h3>
           <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
         </div>
 
-        <img src="" alt="Portrait" class="about-portrait" id="aboutPortrait" onerror="this.style.display='none'" />
+        <img src="" alt="Portrait" class="about-portrait" id="aboutPortrait" data-reveal style="--reveal-delay: 0.14s;" onerror="this.style.display='none'" />
 
-        <div class="about-bio" id="aboutBio"></div>
+        <div class="about-bio" id="aboutBio" data-reveal style="--reveal-delay: 0.22s;"></div>
       </div>
 
       <div class="info-grid-2">
-        <div class="glass-box">
+        <div class="glass-box" data-reveal style="--reveal-delay: 0.08s;">
           <h3 class="box-title">Education</h3>
           <div id="educationList"></div>
         </div>
 
-        <div class="glass-box">
+        <div class="glass-box" data-reveal style="--reveal-delay: 0.16s;">
           <h3 class="box-title">Experience</h3>
           <div id="experienceList"></div>
         </div>
       </div>
 
-      <div class="stats-grid-3" id="statsGrid"></div>
+      <div class="stats-grid-3" id="statsGrid" data-reveal style="--reveal-delay: 0.1s;"></div>
     </section>
 
     <!-- Music / Playlist Section -->
     <section class="section" id="music">
       <div class="music-grid">
-        <div>
+        <div data-reveal style="--reveal-delay: 0.06s;">
           <h2 class="music-quote">A little music.<span>A lot of ideas.</span></h2>
           <p class="hero-desc" id="musicDesc"></p>
           <a href="#portfolio" class="btn btn-secondary" id="musicBtnLink">Explore Portfolio</a>
         </div>
 
-        <div class="player-card">
+        <div class="player-card" data-reveal style="--reveal-delay: 0.16s;">
           <div class="player-top">
             <div class="cover-box" id="trackCover">♪</div>
             <div style="flex: 1;">
               <strong id="trackTitle">Midnight Coding</strong>
-              <div style="color: var(--muted); font-size: 0.85rem;" id="trackArtist">NgodingTime</div>
+              <div style="color: var(--text-sub); font-size: 0.85rem;" id="trackArtist">NgodingTime</div>
               <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
                 <button type="button" class="btn btn-primary" style="padding: 6px 14px;" id="playPauseBtn">▶ Play</button>
-                <span style="font-size: 0.8rem; color: var(--muted);" id="trackTime">00:00 / 03:20</span>
+                <span style="font-size: 0.8rem; color: var(--text-sub);" id="trackTime">00:00 / 03:20</span>
               </div>
             </div>
           </div>
@@ -1008,9 +1190,9 @@
     <!-- Portfolio Section -->
     <section class="section" id="portfolio">
       <div id="portfolioMainView">
-        <h2 class="section-heading">Portfolio</h2>
+        <h2 class="section-heading" data-reveal>Portfolio</h2>
 
-        <div class="tabs-nav">
+        <div class="tabs-nav" data-reveal style="--reveal-delay: 0.08s;">
           <button type="button" class="tab-pill active" data-tab="projects">Projects</button>
           <button type="button" class="tab-pill" data-tab="certificates">Certificates</button>
           <button type="button" class="tab-pill" data-tab="achievements">Achievements</button>
@@ -1029,13 +1211,13 @@
           <button type="button" class="btn btn-secondary" id="backToProjectsBtn">← Back</button>
           <span>Projects</span>
           <span>›</span>
-          <strong id="detailBreadcrumb" style="color: var(--text);">Project</strong>
+          <strong id="detailBreadcrumb" style="color: var(--text-sharp);">Project</strong>
         </div>
 
         <div class="detail-layout">
           <div class="glass-box">
             <h2 id="detailTitle" style="font-size: 2rem; margin-bottom: 12px;"></h2>
-            <p id="detailDesc" style="color: var(--muted); margin-bottom: 20px;"></p>
+            <p id="detailDesc" style="color: var(--text-sub); margin-bottom: 20px;"></p>
             <strong style="font-size: 0.9rem;">Technologies Used</strong>
             <div class="tech-tags" id="detailTechs"></div>
           </div>
@@ -1047,12 +1229,12 @@
 
     <!-- Contact & Comments Section -->
     <section class="section" id="contact">
-      <h2 class="section-heading">Hubungi Saya</h2>
+      <h2 class="section-heading" data-reveal>Hubungi Saya</h2>
 
       <div class="contact-grid">
-        <div class="glass-box">
+        <div class="glass-box" data-reveal style="--reveal-delay: 0.08s;">
           <h3 class="box-title">Hubungi</h3>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">
+          <p style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 10px;">
             Ada yang mau didiskusikan? Langsung kirim pesan saja ya.
           </p>
           <form id="contactForm">
@@ -1072,12 +1254,12 @@
           </form>
 
           <div style="margin-top: 22px;">
-            <small style="color: var(--muted); letter-spacing: 0.08em;">FIND ME</small>
+            <small style="color: var(--muted); font-weight: 700; letter-spacing: 0.08em;">FIND ME</small>
             <div class="social-list" id="contactSocials"></div>
           </div>
         </div>
 
-        <div class="glass-box">
+        <div class="glass-box" data-reveal style="--reveal-delay: 0.16s;">
           <h3 class="box-title" id="commentTitle">Komentar (1)</h3>
           <label for="cmName">Nama</label>
           <input type="text" id="cmName" placeholder="Masukkan nama kamu" />
@@ -1098,12 +1280,12 @@
     </section>
   </main>
 
-  <footer>
+  <footer data-reveal>
     <div class="container">
       <div class="footer-grid">
         <div>
           <h3 id="footerBrand" style="font-size: 1.5rem; margin-bottom: 10px;">Portfolio</h3>
-          <p style="color: var(--muted); font-size: 0.9rem;" id="footerDesc"></p>
+          <p style="color: var(--text-sub); font-size: 0.9rem;" id="footerDesc"></p>
         </div>
 
         <div>
@@ -1255,21 +1437,51 @@
     // =========================================================================
     document.title = PORTFOLIO_DATA.siteTitle;
 
-    // Preloader
+    // Preloader + Entrance trigger
     const preloader = document.getElementById("preloader");
     const preloaderNum = document.getElementById("preloaderNum");
     const preloaderFill = document.getElementById("preloaderFill");
     let pct = 0;
+
+    function triggerPageEntrance() {
+      document.body.classList.add("entered");
+      observeReveals();
+    }
+
     const preTimer = setInterval(() => {
       pct += Math.floor(Math.random() * 16) + 10;
       if (pct >= 100) {
         pct = 100;
         clearInterval(preTimer);
-        setTimeout(() => preloader.classList.add("hide"), 200);
+        setTimeout(() => {
+          preloader.classList.add("hide");
+          triggerPageEntrance();
+        }, 200);
       }
       preloaderNum.textContent = `${pct}%`;
       preloaderFill.style.width = `${pct}%`;
     }, 75);
+
+    // Scroll Reveal observer
+    function observeReveals() {
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("revealed"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("revealed");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    }
 
     // Typing subtitle
     const typingEl = document.getElementById("typingText");
@@ -1358,7 +1570,7 @@
           <div class="stat-card">
             <div>
               <small>${st.label}</small>
-              <span style="color: var(--muted); font-size: 0.85rem;">${st.sub}</span>
+              <span style="color: var(--text-sub); font-size: 0.85rem;">${st.sub}</span>
             </div>
             <strong>${st.value}</strong>
           </div>`
@@ -1444,7 +1656,7 @@
         (ce) => `
           <div class="glass-box">
             <h3>${ce.title}</h3>
-            <p style="color: var(--muted); margin-top: 8px; font-size: 0.9rem;">${ce.shortDesc}</p>
+            <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.9rem;">${ce.shortDesc}</p>
           </div>`
       )
       .join("");
@@ -1454,7 +1666,7 @@
         (ac) => `
           <div class="glass-box">
             <h3>${ac.title}</h3>
-            <p style="color: var(--muted); margin-top: 8px; font-size: 0.9rem;">${ac.shortDesc}</p>
+            <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.9rem;">${ac.shortDesc}</p>
           </div>`
       )
       .join("");
@@ -1507,7 +1719,7 @@
           <a href="${s.url}" target="_blank" rel="noopener" class="social-row">
             <div>
               <strong>${s.name}</strong>
-              <div style="color: var(--muted); font-size: 0.8rem;">${s.handle}</div>
+              <div style="color: var(--text-sub); font-size: 0.8rem;">${s.handle}</div>
             </div>
             <span>↗</span>
           </a>`
@@ -1536,7 +1748,7 @@
                 <strong>${c.name}</strong>
                 <span>${c.time}</span>
               </div>
-              <p style="color: var(--muted); font-size: 0.9rem;">${c.text}</p>
+              <p style="color: var(--text-sub); font-size: 0.9rem;">${c.text}</p>
             </div>`
         )
         .join("");
