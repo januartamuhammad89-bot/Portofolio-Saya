@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Januarta</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="preloader" class="preloader">
+    <div class="preloader-percent" id="preloaderPercent">0%</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <p class="preloader-label">Memuat assets...</p>
+  </div>
+
+  <header class="navbar-wrap">
+    <nav class="pill-nav">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero container">
+      <div class="hero-text">
+        <span class="badge">Web &amp; UI Developer</span>
+        <h1>Welcome to<br /><span>My Portfolio</span></h1>
+        <p>
+          Membangun antarmuka web modern, responsif, dan interaktif dengan kode yang bersih
+          serta pengalaman visual yang tajam.
+        </p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">Lihat Projek</a>
+          <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <div class="lanyard-area">
+        <div class="lanyard-strap"></div>
+        <div class="id-card" id="tiltCard">
+          <div class="id-header">DEVELOPER PASS</div>
+          <h3>Januarta</h3>
+          <p>Web Developer</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="glass-card">
+          <h3>Tentang Saya</h3>
+          <p>
+            Saya suka bereksperimen dengan kode, mengeksplorasi teknologi web, dan mengubah
+            ide menjadi aplikasi atau situs web yang fungsional dan nyaman digunakan.
+          </p>
+          <div class="sub-cards">
+            <div class="mini-card">
+              <strong>Education</strong>
+              <span>SMKN 4 Palangka Raya</span>
+            </div>
+            <div class="mini-card">
+              <strong>Focus</strong>
+              <span>Frontend, UI &amp; Web Apps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card music-card">
+          <span class="music-tag">A little music. A lot of ideas.</span>
+          <h3>NgodingTime Playlist</h3>
+          <ul class="track-list">
+            <li><span>01. Midnight Coding</span><small>03:24</small></li>
+            <li><span>02. Late Night Build</span><small>04:05</small></li>
+            <li><span>03. Ship It Fast</span><small>02:58</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="section container">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="projects">Projects</button>
+        <button class="tab-btn" data-tab="stack">Tech Stack</button>
+      </div>
+
+      <div id="tab-projects" class="tab-panel active grid-3">
+        <article class="project-card">
+          <div class="project-thumb">Project 01</div>
+          <h3>Dashboard &amp; Analytics</h3>
+          <p>Antarmuka web modern dengan panel data, filter cepat, dan tata letak responsif.</p>
+          <button class="btn btn-sm open-detail" data-title="Dashboard & Analytics" data-desc="Dibangun menggunakan HTML5, CSS3, dan JavaScript modular.">
+            Details
+          </button>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb">Project 02</div>
+          <h3>Automation &amp; Web Tools</h3>
+          <p>Aplikasi berbasis web untuk mempercepat alur kerja pembuatan dan pengelolaan konten.</p>
+          <button class="btn btn-sm open-detail" data-title="Automation & Web Tools" data-desc="Menggabungkan form input dinamis, validasi sisi klien, dan tampilan kartu status.">
+            Details
+          </button>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb">Project 03</div>
+          <h3>Portal Informasi</h3>
+          <p>Platform informasi terpusat dengan navigasi jelas dan desain gelap berkontras tinggi.</p>
+          <button class="btn btn-sm open-detail" data-title="Portal Informasi" data-desc="Dioptimalkan untuk layar desktop maupun mobile dengan performa pemuatan cepat.">
+            Details
+          </button>
+        </article>
+      </div>
+
+      <div id="tab-stack" class="tab-panel grid-4">
+        <div class="stack-item">HTML5</div>
+        <div class="stack-item">CSS3</div>
+        <div class="stack-item">JavaScript</div>
+        <div class="stack-item">Git &amp; GitHub</div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <form id="contactForm" class="glass-card">
+          <h3>Kirim Pesan</h3>
+          <input type="text" id="senderName" placeholder="Nama Anda" required />
+          <input type="email" id="senderEmail" placeholder="Email Anda" required />
+          <textarea id="senderMsg" rows="4" placeholder="Pesan Anda..." required></textarea>
+          <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+          <p id="formStatus" class="status-msg"></p>
+        </form>
+
+        <div class="glass-card">
+          <h3>Komentar</h3>
+          <input type="text" id="commentAuthor" placeholder="Nama" />
+          <textarea id="commentText" rows="3" placeholder="Tulis komentar..."></textarea>
+          <button type="button" id="addCommentBtn" class="btn btn-primary">Post Komentar</button>
+          <div id="commentList" class="comment-list">
+            <div class="comment-item">
+              <strong>Pengunjung</strong>
+              <p>Tampilan gelap dengan aksen biru terlihat bersih dan mudah dibaca.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-content glass-card">
+      <button id="closeModal" class="modal-close">&times;</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <footer class="footer container">
+    <p>&copy; 2026 Portfolio. Dibuat di VS Code &amp; dihosting via GitHub Pages.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
