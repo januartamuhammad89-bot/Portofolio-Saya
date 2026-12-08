@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — Januarta</title>
+  <title>Portfolio — Muhammad Januarta</title>
   <style>
     :root {
       --bg-0: #030712;
@@ -66,6 +66,23 @@
       mix-blend-mode: overlay;
       z-index: 300;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .corner-mark {
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      z-index: 250;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--text-sub);
+      background: rgba(8, 18, 42, 0.72);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: none;
     }
 
     .container {
@@ -599,9 +616,9 @@
       font-size: 0.88rem;
     }
 
-    .stats-grid-3 {
+    .stats-grid-single {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
@@ -1124,6 +1141,7 @@
 <body>
   <div class="stars"></div>
   <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="corner-mark" aria-hidden="true">AULIA AZZAHRA</div>
 
   <div class="preloader" id="preloader">
     <div class="preloader-num" id="preloaderNum">0%</div>
@@ -1205,7 +1223,7 @@
   <main class="container">
     <section class="hero" id="home">
       <div>
-        <h1 class="hero-title hero-stagger" data-delay="1" id="heroHeading">Welcome to<br /><span class="accent">My Portfolio</span></h1>
+        <h1 class="hero-title hero-stagger" data-delay="1" id="heroHeading">Selamat Datang<br /><span class="accent">Di portofolio saya</span></h1>
         <div class="typing-line hero-stagger" data-delay="2"><span id="typingText"></span></div>
         <p class="hero-desc hero-stagger" data-delay="3" id="heroDesc"></p>
 
@@ -1265,7 +1283,7 @@
         </div>
       </div>
 
-      <div class="stats-grid-3" id="statsGrid" data-reveal style="--reveal-delay: 0.1s;"></div>
+      <div class="stats-grid-single" id="statsGrid" data-reveal style="--reveal-delay: 0.1s;"></div>
     </section>
 
     <section class="section" id="music">
@@ -1300,14 +1318,10 @@
 
         <div class="tabs-nav" data-reveal style="--reveal-delay: 0.08s;">
           <button type="button" class="tab-pill active" data-tab="projects">Projects</button>
-          <button type="button" class="tab-pill" data-tab="certificates">Certificates</button>
-          <button type="button" class="tab-pill" data-tab="achievements">Achievements</button>
           <button type="button" class="tab-pill" data-tab="stack">Tech Stack</button>
         </div>
 
         <div class="tab-content active cards-3" id="tab-projects"></div>
-        <div class="tab-content cards-3" id="tab-certificates"></div>
-        <div class="tab-content cards-3" id="tab-achievements"></div>
         <div class="tab-content stack-grid" id="tab-stack"></div>
       </div>
 
@@ -1477,9 +1491,7 @@
           }
         ],
         stats: [
-          { label: "PROJECTS", sub: "Karya yang dibuat", value: "1" },
-          { label: "CERTIFICATES", sub: "Skill yang divalidasi", value: "2" },
-          { label: "AWARDS", sub: "Pencapaian diraih", value: "3" }
+          { label: "PROJECTS", sub: "Karya yang dibuat", value: "3" }
         ]
       },
       music: {
@@ -1526,25 +1538,6 @@
             "Menyediakan informasi utama, daftar karya, serta kanal kontak dan komentar dalam satu halaman yang terorganisir.",
           image: "assets/projects/project-3.png",
           techs: ["HTML5", "CSS3", "JavaScript", "Responsive UI"]
-        }
-      ],
-      certificates: [
-        {
-          title: "Dasar Pengembangan Web",
-          shortDesc: "Struktur HTML semantik, styling CSS modern, dan logika JavaScript interaktif.",
-          image: ""
-        },
-        {
-          title: "Git & GitHub Workflow",
-          shortDesc: "Mengelola repositori, commit, branch, dan publikasi situs menggunakan GitHub Pages.",
-          image: ""
-        }
-      ],
-      achievements: [
-        {
-          title: "Publikasi Portofolio Mandiri",
-          shortDesc: "Membangun dan menayangkan website portofolio pribadi secara daring melalui GitHub Pages.",
-          image: ""
         }
       ],
       techStack: [
@@ -1732,26 +1725,6 @@
           document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
         });
       });
-
-      document.getElementById("tab-certificates").innerHTML = (PORTFOLIO_DATA.certificates || [])
-        .map(
-          (ce) => `
-            <div class="glass-box">
-              <h3>${ce.title}</h3>
-              <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.95rem;">${ce.shortDesc}</p>
-            </div>`
-        )
-        .join("");
-
-      document.getElementById("tab-achievements").innerHTML = (PORTFOLIO_DATA.achievements || [])
-        .map(
-          (ac) => `
-            <div class="glass-box">
-              <h3>${ac.title}</h3>
-              <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.95rem;">${ac.shortDesc}</p>
-            </div>`
-        )
-        .join("");
 
       document.getElementById("tab-stack").innerHTML = (PORTFOLIO_DATA.techStack || [])
         .map(
