@@ -9,7 +9,7 @@
       --bg-0: #030712;
       --bg-1: #07132b;
       --glass: rgba(11, 24, 56, 0.72);
-      --glass-strong: rgba(14, 30, 68, 0.84);
+      --glass-strong: rgba(12, 26, 62, 0.9);
       --glass-hover: rgba(20, 42, 92, 0.9);
       --glass-border: rgba(96, 165, 250, 0.28);
       --glass-highlight: rgba(147, 197, 253, 0.14);
@@ -81,7 +81,8 @@
     .proj-card,
     .stack-card,
     .stat-card,
-    .pill-nav {
+    .pill-nav,
+    .editor-drawer {
       position: relative;
     }
 
@@ -90,7 +91,8 @@
     .player-card > *,
     .proj-card > *,
     .stack-card > *,
-    .stat-card > * {
+    .stat-card > *,
+    .editor-drawer > * {
       position: relative;
       z-index: 1;
       filter: none;
@@ -173,6 +175,7 @@
       }
     }
 
+    /* Preloader */
     .preloader {
       position: fixed;
       inset: 0;
@@ -218,6 +221,7 @@
       font-size: 0.9rem;
     }
 
+    /* Floating Pill Navbar */
     .nav-wrapper {
       position: sticky;
       top: 18px;
@@ -231,9 +235,11 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(8, 18, 42, 0.76);
+      background: rgba(8, 18, 42, 0.78);
       border: 1px solid var(--glass-border);
       box-shadow: inset 0 1px 0 var(--glass-highlight), 0 14px 34px rgba(0, 0, 0, 0.48);
       backdrop-filter: blur(16px);
@@ -257,19 +263,24 @@
       border: 1px solid rgba(96, 165, 250, 0.42);
     }
 
-    .sound-toggle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: rgba(59, 130, 246, 0.14);
-      color: var(--blue-bright);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+    .edit-nav-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.35), rgba(37, 99, 235, 0.25));
+      color: #ffffff;
+      font-family: "Times New Roman", Times, serif;
       font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
 
+    .edit-nav-btn:hover {
+      background: var(--blue);
+    }
+
+    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -327,6 +338,7 @@
       border-radius: 10px;
       font-weight: 700;
       font-size: 0.96rem;
+      font-family: "Times New Roman", Times, serif;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
@@ -395,6 +407,7 @@
       transform: translateY(-2px);
     }
 
+    /* Lanyard ID Card */
     .lanyard-wrap {
       display: flex;
       flex-direction: column;
@@ -720,6 +733,7 @@
       color: var(--text-sub);
       font-weight: 600;
       font-size: 0.95rem;
+      font-family: "Times New Roman", Times, serif;
       cursor: pointer;
       transition: 0.2s ease;
     }
@@ -915,7 +929,8 @@
     }
 
     input,
-    textarea {
+    textarea,
+    select {
       width: 100%;
       padding: 11px 14px;
       border-radius: 10px;
@@ -932,7 +947,8 @@
     }
 
     input:focus,
-    textarea:focus {
+    textarea:focus,
+    select:focus {
       outline: none;
       border-color: var(--blue-bright);
     }
@@ -984,6 +1000,63 @@
     .comment-head span {
       color: var(--muted);
       font-size: 0.82rem;
+    }
+
+    /* Live Web Editor Drawer */
+    .editor-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 18, 0.65);
+      z-index: 400;
+      display: none;
+    }
+
+    .editor-backdrop.open {
+      display: block;
+    }
+
+    .editor-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(460px, 100vw);
+      height: 100vh;
+      background: var(--glass-strong);
+      border-left: 1px solid var(--glass-border);
+      box-shadow: -18px 0 48px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 410;
+      padding: 22px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editor-drawer.open {
+      transform: translateX(0);
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+      margin-bottom: 14px;
+    }
+
+    .editor-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .editor-note {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--blue-bright);
     }
 
     footer {
@@ -1071,9 +1144,69 @@
       <a href="#about">About</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
-      <button type="button" class="sound-toggle" id="soundToggle" title="Toggle Audio Note">♪</button>
+      <button type="button" class="edit-nav-btn" id="openEditorBtn">✎ Edit Web</button>
     </nav>
   </div>
+
+  <!-- Live Web Editor Drawer -->
+  <div class="editor-backdrop" id="editorBackdrop"></div>
+  <aside class="editor-drawer" id="editorDrawer" aria-label="Editor Portofolio">
+    <div class="editor-header">
+      <div>
+        <h3 style="font-size: 1.25rem;">Editor Web Langsung</h3>
+        <small style="color: var(--text-sub);">Tersimpan otomatis di browser (localStorage)</small>
+      </div>
+      <button type="button" class="btn btn-secondary" style="padding: 6px 12px;" id="closeEditorBtn">✕</button>
+    </div>
+
+    <label for="edSiteTitle">Judul Tab Browser</label>
+    <input type="text" id="edSiteTitle" />
+
+    <label for="edBrandName">Nama Brand Footer</label>
+    <input type="text" id="edBrandName" />
+
+    <label for="edHeroHeading">Judul Hero (boleh pakai &lt;br /&gt; dan &lt;span class="accent"&gt;)</label>
+    <input type="text" id="edHeroHeading" />
+
+    <label for="edTypingRoles">Peran Mengetik (pisahkan dengan koma)</label>
+    <input type="text" id="edTypingRoles" />
+
+    <label for="edHeroDesc">Deskripsi Hero</label>
+    <textarea id="edHeroDesc" rows="3"></textarea>
+
+    <label for="edBadgeName">Nama di Kartu ID</label>
+    <input type="text" id="edBadgeName" />
+
+    <label for="edBadgeRole">Jabatan di Kartu ID</label>
+    <input type="text" id="edBadgeRole" />
+
+    <label for="edBadgePhoto">Path Foto Kartu ID</label>
+    <input type="text" id="edBadgePhoto" />
+
+    <label for="edAboutGreet">Sapaan About (boleh pakai &lt;span&gt;)</label>
+    <input type="text" id="edAboutGreet" />
+
+    <label for="edAboutPortrait">Path Foto About</label>
+    <input type="text" id="edAboutPortrait" />
+
+    <label for="edAboutBio">Bio About (1 paragraf per baris)</label>
+    <textarea id="edAboutBio" rows="3"></textarea>
+
+    <label for="edMusicDesc">Deskripsi Playlist</label>
+    <textarea id="edMusicDesc" rows="2"></textarea>
+
+    <label for="edProjectsJson">Data Projects (JSON)</label>
+    <textarea id="edProjectsJson" rows="6"></textarea>
+
+    <div class="editor-actions">
+      <button type="button" class="btn btn-primary" id="applyEditorBtn">Terapkan &amp; Simpan</button>
+      <button type="button" class="btn btn-secondary" id="resetDefaultBtn">Reset Default</button>
+      <button type="button" class="btn btn-secondary" id="copyDataBtn">Salin PORTFOLIO_DATA</button>
+      <button type="button" class="btn btn-secondary" id="downloadHtmlBtn">Unduh index.html</button>
+    </div>
+
+    <p class="editor-note" id="editorStatus"></p>
+  </aside>
 
   <main class="container">
     <section class="hero" id="home">
@@ -1289,9 +1422,9 @@
   </footer>
 
   <script>
-    const PORTFOLIO_DATA = {
+    const DEFAULT_PORTFOLIO_DATA = {
       siteTitle: "Portfolio — Muhammad Januarta",
-      brandName: "Muhammad Januarta.dev",
+      brandName: "Januarta.dev",
       footerDesc: "Membangun pengalaman web modern dengan antarmuka bersih, interaktif, dan responsif.",
       heroHeadingHtml: 'Welcome to<br /><span class="accent">My Portfolio</span>',
       typingRoles: [
@@ -1306,7 +1439,7 @@
         year: "2026",
         photo: "assets/profile.jpg",
         name: "MUHAMMAD JANUARTA",
-        role: "Siswa SMKN 4 Palangka Raya"
+        role: "Web & System Developer"
       },
       about: {
         greetHtml: "Hi, I'm<span>Muhammad Januarta</span>",
@@ -1406,8 +1539,210 @@
       ]
     };
 
-    document.title = PORTFOLIO_DATA.siteTitle;
+    const STORAGE_KEY = "januarta_portfolio_data_v1";
 
+    function loadPortfolioData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(DEFAULT_PORTFOLIO_DATA);
+        return { ...structuredClone(DEFAULT_PORTFOLIO_DATA), ...JSON.parse(saved) };
+      } catch (_) {
+        return structuredClone(DEFAULT_PORTFOLIO_DATA);
+      }
+    }
+
+    let PORTFOLIO_DATA = loadPortfolioData();
+    let activeTrackIdx = 0;
+    let isPlaying = false;
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+    let typingTimer = null;
+
+    function renderAll() {
+      document.title = PORTFOLIO_DATA.siteTitle;
+      document.getElementById("heroHeading").innerHTML = PORTFOLIO_DATA.heroHeadingHtml;
+      document.getElementById("heroDesc").textContent = PORTFOLIO_DATA.heroDesc;
+      document.getElementById("badgeTopLabel").textContent = PORTFOLIO_DATA.badge.topLabel;
+      document.getElementById("badgeYear").textContent = PORTFOLIO_DATA.badge.year;
+
+      const badgePhoto = document.getElementById("badgePhoto");
+      badgePhoto.style.display = PORTFOLIO_DATA.badge.photo ? "block" : "none";
+      badgePhoto.src = PORTFOLIO_DATA.badge.photo;
+      document.getElementById("badgeName").textContent = PORTFOLIO_DATA.badge.name;
+      document.getElementById("badgeRole").textContent = PORTFOLIO_DATA.badge.role;
+
+      document.getElementById("aboutGreet").innerHTML = PORTFOLIO_DATA.about.greetHtml;
+      const aboutPortrait = document.getElementById("aboutPortrait");
+      aboutPortrait.style.display = PORTFOLIO_DATA.about.portrait ? "block" : "none";
+      aboutPortrait.src = PORTFOLIO_DATA.about.portrait;
+      document.getElementById("aboutBio").innerHTML = (PORTFOLIO_DATA.about.bio || [])
+        .map((p) => `<p>${p}</p>`)
+        .join("");
+
+      document.getElementById("educationList").innerHTML = (PORTFOLIO_DATA.about.education || [])
+        .map(
+          (ed) => `
+            <div class="item-row">
+              <div class="item-icon">${ed.badge}</div>
+              <div>
+                <strong>${ed.title}</strong>
+                <small>${ed.subtitle}</small>
+              </div>
+            </div>`
+        )
+        .join("");
+
+      document.getElementById("experienceList").innerHTML = (PORTFOLIO_DATA.about.experience || [])
+        .map(
+          (ex) => `
+            <div class="item-row">
+              <div class="item-icon">${ex.badge}</div>
+              <div>
+                <strong>${ex.title}</strong>
+                <small>${ex.subtitle}</small>
+              </div>
+            </div>`
+        )
+        .join("");
+
+      document.getElementById("statsGrid").innerHTML = (PORTFOLIO_DATA.about.stats || [])
+        .map(
+          (st) => `
+            <div class="stat-card">
+              <div>
+                <small>${st.label}</small>
+                <span style="color: var(--text-sub); font-size: 0.9rem;">${st.sub}</span>
+              </div>
+              <strong>${st.value}</strong>
+            </div>`
+        )
+        .join("");
+
+      document.getElementById("musicDesc").textContent = PORTFOLIO_DATA.music.desc;
+      renderTracks();
+
+      document.getElementById("tab-projects").innerHTML = (PORTFOLIO_DATA.projects || [])
+        .map(
+          (pr, idx) => `
+            <article class="proj-card">
+              <div class="proj-media">
+                <img src="${pr.image}" alt="${pr.title}" onerror="this.outerHTML='<span>${pr.title}</span>'" />
+              </div>
+              <div class="proj-body">
+                <h3>${pr.title}</h3>
+                <p>${pr.shortDesc}</p>
+                <button type="button" class="btn btn-secondary open-proj" data-idx="${idx}">Details ›</button>
+              </div>
+            </article>`
+        )
+        .join("");
+
+      document.querySelectorAll(".open-proj").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pr = PORTFOLIO_DATA.projects[Number(btn.dataset.idx)];
+          document.getElementById("detailBreadcrumb").textContent = pr.title;
+          document.getElementById("detailTitle").textContent = pr.title;
+          document.getElementById("detailDesc").textContent = pr.fullDesc;
+          document.getElementById("detailTechs").innerHTML = (pr.techs || [])
+            .map((t) => `<span class="tech-tag">${t}</span>`)
+            .join("");
+          document.getElementById("detailPreview").innerHTML =
+            `<img src="${pr.image}" alt="${pr.title}" onerror="this.outerHTML='<strong>${pr.title}</strong>'" />`;
+
+          document.getElementById("portfolioMainView").style.display = "none";
+          document.getElementById("projectDetailView").classList.add("active");
+          document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("tab-certificates").innerHTML = (PORTFOLIO_DATA.certificates || [])
+        .map(
+          (ce) => `
+            <div class="glass-box">
+              <h3>${ce.title}</h3>
+              <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.95rem;">${ce.shortDesc}</p>
+            </div>`
+        )
+        .join("");
+
+      document.getElementById("tab-achievements").innerHTML = (PORTFOLIO_DATA.achievements || [])
+        .map(
+          (ac) => `
+            <div class="glass-box">
+              <h3>${ac.title}</h3>
+              <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.95rem;">${ac.shortDesc}</p>
+            </div>`
+        )
+        .join("");
+
+      document.getElementById("tab-stack").innerHTML = (PORTFOLIO_DATA.techStack || [])
+        .map(
+          (st) => `
+            <div class="stack-card">
+              <div class="stack-badge">${st.code}</div>
+              <div>${st.name}</div>
+            </div>`
+        )
+        .join("");
+
+      document.getElementById("heroSocials").innerHTML = (PORTFOLIO_DATA.socials || [])
+        .map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="icon-btn" title="${s.name}">${s.label}</a>`)
+        .join("");
+
+      document.getElementById("footerSocials").innerHTML = (PORTFOLIO_DATA.socials || [])
+        .map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="icon-btn" title="${s.name}">${s.label}</a>`)
+        .join("");
+
+      document.getElementById("contactSocials").innerHTML = (PORTFOLIO_DATA.socials || [])
+        .map(
+          (s) => `
+            <a href="${s.url}" target="_blank" rel="noopener" class="social-row">
+              <div>
+                <strong>${s.name}</strong>
+                <div style="color: var(--text-sub); font-size: 0.85rem;">${s.handle}</div>
+              </div>
+              <span>↗</span>
+            </a>`
+        )
+        .join("");
+
+      document.getElementById("footerBrand").textContent = PORTFOLIO_DATA.brandName;
+      document.getElementById("footerDesc").textContent = PORTFOLIO_DATA.footerDesc;
+      observeReveals();
+    }
+
+    function renderTracks() {
+      const tracks = PORTFOLIO_DATA.music.tracks || [];
+      if (!tracks.length) return;
+      if (activeTrackIdx >= tracks.length) activeTrackIdx = 0;
+
+      document.getElementById("trackList").innerHTML = tracks
+        .map(
+          (t, i) => `
+            <div class="track-row ${i === activeTrackIdx ? "playing" : ""}" data-idx="${i}">
+              <span>${i + 1}. ${t.title}</span>
+              <small>${t.duration}</small>
+            </div>`
+        )
+        .join("");
+
+      const cur = tracks[activeTrackIdx];
+      document.getElementById("trackTitle").textContent = cur.title;
+      document.getElementById("trackArtist").textContent = cur.artist;
+      document.getElementById("trackTime").textContent = `00:45 / ${cur.duration}`;
+
+      document.querySelectorAll(".track-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          activeTrackIdx = Number(row.dataset.idx);
+          isPlaying = true;
+          document.getElementById("playPauseBtn").textContent = "❚❚ Pause";
+          renderTracks();
+        });
+      });
+    }
+
+    // Preloader + Entrance
     const preloader = document.getElementById("preloader");
     const preloaderNum = document.getElementById("preloaderNum");
     const preloaderFill = document.getElementById("preloaderFill");
@@ -1453,38 +1788,32 @@
     }
 
     const typingEl = document.getElementById("typingText");
-    let roleIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
     function typeLoop() {
-      const current = PORTFOLIO_DATA.typingRoles[roleIdx];
+      clearTimeout(typingTimer);
+      const roles = PORTFOLIO_DATA.typingRoles && PORTFOLIO_DATA.typingRoles.length
+        ? PORTFOLIO_DATA.typingRoles
+        : ["Web Developer"];
+      roleIdx = roleIdx % roles.length;
+      const current = roles[roleIdx];
+
       if (!deleting) {
         charIdx++;
         typingEl.textContent = current.slice(0, charIdx);
-        if (charIdx === current.length) {
+        if (charIdx >= current.length) {
           deleting = true;
-          setTimeout(typeLoop, 1300);
+          typingTimer = setTimeout(typeLoop, 1300);
           return;
         }
       } else {
         charIdx--;
-        typingEl.textContent = current.slice(0, charIdx);
-        if (charIdx === 0) {
+        typingEl.textContent = current.slice(0, Math.max(0, charIdx));
+        if (charIdx <= 0) {
           deleting = false;
-          roleIdx = (roleIdx + 1) % PORTFOLIO_DATA.typingRoles.length;
+          roleIdx = (roleIdx + 1) % roles.length;
         }
       }
-      setTimeout(typeLoop, deleting ? 55 : 95);
+      typingTimer = setTimeout(typeLoop, deleting ? 55 : 95);
     }
-    typeLoop();
-
-    document.getElementById("heroHeading").innerHTML = PORTFOLIO_DATA.heroHeadingHtml;
-    document.getElementById("heroDesc").textContent = PORTFOLIO_DATA.heroDesc;
-    document.getElementById("badgeTopLabel").textContent = PORTFOLIO_DATA.badge.topLabel;
-    document.getElementById("badgeYear").textContent = PORTFOLIO_DATA.badge.year;
-    document.getElementById("badgePhoto").src = PORTFOLIO_DATA.badge.photo;
-    document.getElementById("badgeName").textContent = PORTFOLIO_DATA.badge.name;
-    document.getElementById("badgeRole").textContent = PORTFOLIO_DATA.badge.role;
 
     const tiltBadge = document.getElementById("tiltBadge");
     tiltBadge.addEventListener("mousemove", (e) => {
@@ -1497,196 +1826,24 @@
       tiltBadge.style.transform = "rotateX(0deg) rotateY(0deg)";
     });
 
-    document.getElementById("aboutGreet").innerHTML = PORTFOLIO_DATA.about.greetHtml;
-    document.getElementById("aboutPortrait").src = PORTFOLIO_DATA.about.portrait;
-    document.getElementById("aboutBio").innerHTML = PORTFOLIO_DATA.about.bio
-      .map((p) => `<p>${p}</p>`)
-      .join("");
-
-    document.getElementById("educationList").innerHTML = PORTFOLIO_DATA.about.education
-      .map(
-        (ed) => `
-          <div class="item-row">
-            <div class="item-icon">${ed.badge}</div>
-            <div>
-              <strong>${ed.title}</strong>
-              <small>${ed.subtitle}</small>
-            </div>
-          </div>`
-      )
-      .join("");
-
-    document.getElementById("experienceList").innerHTML = PORTFOLIO_DATA.about.experience
-      .map(
-        (ex) => `
-          <div class="item-row">
-            <div class="item-icon">${ex.badge}</div>
-            <div>
-              <strong>${ex.title}</strong>
-              <small>${ex.subtitle}</small>
-            </div>
-          </div>`
-      )
-      .join("");
-
-    document.getElementById("statsGrid").innerHTML = PORTFOLIO_DATA.about.stats
-      .map(
-        (st) => `
-          <div class="stat-card">
-            <div>
-              <small>${st.label}</small>
-              <span style="color: var(--text-sub); font-size: 0.9rem;">${st.sub}</span>
-            </div>
-            <strong>${st.value}</strong>
-          </div>`
-      )
-      .join("");
-
-    document.getElementById("musicDesc").textContent = PORTFOLIO_DATA.music.desc;
-    const trackListEl = document.getElementById("trackList");
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const trackTitleEl = document.getElementById("trackTitle");
-    const trackArtistEl = document.getElementById("trackArtist");
-    const trackTimeEl = document.getElementById("trackTime");
-    const seekBar = document.getElementById("seekBar");
-    let activeTrackIdx = 0;
-    let isPlaying = false;
-
-    function renderTracks() {
-      trackListEl.innerHTML = PORTFOLIO_DATA.music.tracks
-        .map(
-          (t, i) => `
-            <div class="track-row ${i === activeTrackIdx ? "playing" : ""}" data-idx="${i}">
-              <span>${i + 1}. ${t.title}</span>
-              <small>${t.duration}</small>
-            </div>`
-        )
-        .join("");
-
-      const cur = PORTFOLIO_DATA.music.tracks[activeTrackIdx];
-      trackTitleEl.textContent = cur.title;
-      trackArtistEl.textContent = cur.artist;
-      trackTimeEl.textContent = `00:45 / ${cur.duration}`;
-
-      trackListEl.querySelectorAll(".track-row").forEach((row) => {
-        row.addEventListener("click", () => {
-          activeTrackIdx = Number(row.dataset.idx);
-          isPlaying = true;
-          playPauseBtn.textContent = "❚❚ Pause";
-          renderTracks();
-        });
-      });
-    }
-    renderTracks();
-
-    playPauseBtn.addEventListener("click", () => {
+    document.getElementById("playPauseBtn").addEventListener("click", () => {
       isPlaying = !isPlaying;
-      playPauseBtn.textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
+      document.getElementById("playPauseBtn").textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
     });
 
-    const tabPills = document.querySelectorAll(".tab-pill");
-    const tabContents = document.querySelectorAll(".tab-content");
-    const portfolioMainView = document.getElementById("portfolioMainView");
-    const projectDetailView = document.getElementById("projectDetailView");
-
-    tabPills.forEach((pill) => {
+    document.querySelectorAll(".tab-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
-        tabPills.forEach((p) => p.classList.remove("active"));
-        tabContents.forEach((c) => c.classList.remove("active"));
+        document.querySelectorAll(".tab-pill").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
         pill.classList.add("active");
         document.getElementById(`tab-${pill.dataset.tab}`).classList.add("active");
       });
     });
 
-    document.getElementById("tab-projects").innerHTML = PORTFOLIO_DATA.projects
-      .map(
-        (pr, idx) => `
-          <article class="proj-card">
-            <div class="proj-media">
-              <img src="${pr.image}" alt="${pr.title}" onerror="this.outerHTML='<span>${pr.title}</span>'" />
-            </div>
-            <div class="proj-body">
-              <h3>${pr.title}</h3>
-              <p>${pr.shortDesc}</p>
-              <button type="button" class="btn btn-secondary open-proj" data-idx="${idx}">Details ›</button>
-            </div>
-          </article>`
-      )
-      .join("");
-
-    document.getElementById("tab-certificates").innerHTML = PORTFOLIO_DATA.certificates
-      .map(
-        (ce) => `
-          <div class="glass-box">
-            <h3>${ce.title}</h3>
-            <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.95rem;">${ce.shortDesc}</p>
-          </div>`
-      )
-      .join("");
-
-    document.getElementById("tab-achievements").innerHTML = PORTFOLIO_DATA.achievements
-      .map(
-        (ac) => `
-          <div class="glass-box">
-            <h3>${ac.title}</h3>
-            <p style="color: var(--text-sub); margin-top: 8px; font-size: 0.95rem;">${ac.shortDesc}</p>
-          </div>`
-      )
-      .join("");
-
-    document.getElementById("tab-stack").innerHTML = PORTFOLIO_DATA.techStack
-      .map(
-        (st) => `
-          <div class="stack-card">
-            <div class="stack-badge">${st.code}</div>
-            <div>${st.name}</div>
-          </div>`
-      )
-      .join("");
-
-    document.querySelectorAll(".open-proj").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pr = PORTFOLIO_DATA.projects[Number(btn.dataset.idx)];
-        document.getElementById("detailBreadcrumb").textContent = pr.title;
-        document.getElementById("detailTitle").textContent = pr.title;
-        document.getElementById("detailDesc").textContent = pr.fullDesc;
-        document.getElementById("detailTechs").innerHTML = pr.techs
-          .map((t) => `<span class="tech-tag">${t}</span>`)
-          .join("");
-        document.getElementById("detailPreview").innerHTML =
-          `<img src="${pr.image}" alt="${pr.title}" onerror="this.outerHTML='<strong>${pr.title}</strong>'" />`;
-
-        portfolioMainView.style.display = "none";
-        projectDetailView.classList.add("active");
-        document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
     document.getElementById("backToProjectsBtn").addEventListener("click", () => {
-      projectDetailView.classList.remove("active");
-      portfolioMainView.style.display = "block";
+      document.getElementById("projectDetailView").classList.remove("active");
+      document.getElementById("portfolioMainView").style.display = "block";
     });
-
-    document.getElementById("heroSocials").innerHTML = PORTFOLIO_DATA.socials
-      .map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="icon-btn" title="${s.name}">${s.label}</a>`)
-      .join("");
-
-    document.getElementById("footerSocials").innerHTML = PORTFOLIO_DATA.socials
-      .map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="icon-btn" title="${s.name}">${s.label}</a>`)
-      .join("");
-
-    document.getElementById("contactSocials").innerHTML = PORTFOLIO_DATA.socials
-      .map(
-        (s) => `
-          <a href="${s.url}" target="_blank" rel="noopener" class="social-row">
-            <div>
-              <strong>${s.name}</strong>
-              <div style="color: var(--text-sub); font-size: 0.85rem;">${s.handle}</div>
-            </div>
-            <span>↗</span>
-          </a>`
-      )
-      .join("");
 
     document.getElementById("contactForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1695,13 +1852,10 @@
       e.target.reset();
     });
 
-    const comments = [...PORTFOLIO_DATA.initialComments];
-    const commentItemsEl = document.getElementById("commentItems");
-    const commentTitleEl = document.getElementById("commentTitle");
-
+    const comments = [...DEFAULT_PORTFOLIO_DATA.initialComments];
     function renderComments() {
-      commentTitleEl.textContent = `Komentar (${comments.length})`;
-      commentItemsEl.innerHTML = comments
+      document.getElementById("commentTitle").textContent = `Komentar (${comments.length})`;
+      document.getElementById("commentItems").innerHTML = comments
         .map(
           (c) => `
             <div class="comment-card">
@@ -1714,7 +1868,6 @@
         )
         .join("");
     }
-    renderComments();
 
     document.getElementById("postCommentBtn").addEventListener("click", () => {
       const name = document.getElementById("cmName").value.trim() || "Anonim";
@@ -1725,8 +1878,119 @@
       renderComments();
     });
 
-    document.getElementById("footerBrand").textContent = PORTFOLIO_DATA.brandName;
-    document.getElementById("footerDesc").textContent = PORTFOLIO_DATA.footerDesc;
+    // Live Web Editor Controls
+    const editorDrawer = document.getElementById("editorDrawer");
+    const editorBackdrop = document.getElementById("editorBackdrop");
+    const editorStatus = document.getElementById("editorStatus");
+
+    function fillEditorInputs() {
+      document.getElementById("edSiteTitle").value = PORTFOLIO_DATA.siteTitle || "";
+      document.getElementById("edBrandName").value = PORTFOLIO_DATA.brandName || "";
+      document.getElementById("edHeroHeading").value = PORTFOLIO_DATA.heroHeadingHtml || "";
+      document.getElementById("edTypingRoles").value = (PORTFOLIO_DATA.typingRoles || []).join(", ");
+      document.getElementById("edHeroDesc").value = PORTFOLIO_DATA.heroDesc || "";
+      document.getElementById("edBadgeName").value = PORTFOLIO_DATA.badge?.name || "";
+      document.getElementById("edBadgeRole").value = PORTFOLIO_DATA.badge?.role || "";
+      document.getElementById("edBadgePhoto").value = PORTFOLIO_DATA.badge?.photo || "";
+      document.getElementById("edAboutGreet").value = PORTFOLIO_DATA.about?.greetHtml || "";
+      document.getElementById("edAboutPortrait").value = PORTFOLIO_DATA.about?.portrait || "";
+      document.getElementById("edAboutBio").value = (PORTFOLIO_DATA.about?.bio || []).join("\n");
+      document.getElementById("edMusicDesc").value = PORTFOLIO_DATA.music?.desc || "";
+      document.getElementById("edProjectsJson").value = JSON.stringify(PORTFOLIO_DATA.projects || [], null, 2);
+      editorStatus.textContent = "";
+    }
+
+    function openEditor() {
+      fillEditorInputs();
+      editorDrawer.classList.add("open");
+      editorBackdrop.classList.add("open");
+    }
+
+    function closeEditor() {
+      editorDrawer.classList.remove("open");
+      editorBackdrop.classList.remove("open");
+    }
+
+    document.getElementById("openEditorBtn").addEventListener("click", openEditor);
+    document.getElementById("closeEditorBtn").addEventListener("click", closeEditor);
+    editorBackdrop.addEventListener("click", closeEditor);
+
+    document.getElementById("applyEditorBtn").addEventListener("click", () => {
+      try {
+        const parsedProjects = JSON.parse(document.getElementById("edProjectsJson").value);
+        PORTFOLIO_DATA.siteTitle = document.getElementById("edSiteTitle").value.trim() || DEFAULT_PORTFOLIO_DATA.siteTitle;
+        PORTFOLIO_DATA.brandName = document.getElementById("edBrandName").value.trim() || DEFAULT_PORTFOLIO_DATA.brandName;
+        PORTFOLIO_DATA.heroHeadingHtml = document.getElementById("edHeroHeading").value;
+        PORTFOLIO_DATA.typingRoles = document
+          .getElementById("edTypingRoles")
+          .value.split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        PORTFOLIO_DATA.heroDesc = document.getElementById("edHeroDesc").value;
+        PORTFOLIO_DATA.badge.name = document.getElementById("edBadgeName").value;
+        PORTFOLIO_DATA.badge.role = document.getElementById("edBadgeRole").value;
+        PORTFOLIO_DATA.badge.photo = document.getElementById("edBadgePhoto").value.trim();
+        PORTFOLIO_DATA.about.greetHtml = document.getElementById("edAboutGreet").value;
+        PORTFOLIO_DATA.about.portrait = document.getElementById("edAboutPortrait").value.trim();
+        PORTFOLIO_DATA.about.bio = document
+          .getElementById("edAboutBio")
+          .value.split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        PORTFOLIO_DATA.music.desc = document.getElementById("edMusicDesc").value;
+        PORTFOLIO_DATA.projects = Array.isArray(parsedProjects) ? parsedProjects : PORTFOLIO_DATA.projects;
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(PORTFOLIO_DATA));
+        roleIdx = 0;
+        charIdx = 0;
+        deleting = false;
+        renderAll();
+        typeLoop();
+        editorStatus.textContent = "Perubahan diterapkan dan disimpan di browser.";
+      } catch (err) {
+        editorStatus.textContent = "Format JSON Projects tidak valid: " + err.message;
+      }
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      PORTFOLIO_DATA = structuredClone(DEFAULT_PORTFOLIO_DATA);
+      fillEditorInputs();
+      renderAll();
+      typeLoop();
+      editorStatus.textContent = "Dikembalikan ke data bawaan.";
+    });
+
+    document.getElementById("copyDataBtn").addEventListener("click", async () => {
+      const snippet = `const DEFAULT_PORTFOLIO_DATA = ${JSON.stringify(PORTFOLIO_DATA, null, 2)};`;
+      try {
+        await navigator.clipboard.writeText(snippet);
+        editorStatus.textContent = "PORTFOLIO_DATA disalin ke clipboard.";
+      } catch (_) {
+        editorStatus.textContent = "Gagal menyalin otomatis; gunakan Unduh index.html.";
+      }
+    });
+
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      const clone = document.documentElement.cloneNode(true);
+      const serializedData = JSON.stringify(PORTFOLIO_DATA, null, 2);
+      const htmlText = "<!DOCTYPE html>\n" + clone.outerHTML.replace(
+        /const DEFAULT_PORTFOLIO_DATA = [\s\S]*?const STORAGE_KEY =/,
+        `const DEFAULT_PORTFOLIO_DATA = ${serializedData};\n\n    const STORAGE_KEY =`
+      );
+      const blob = new Blob([htmlText], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      editorStatus.textContent = "File index.html terbaru diunduh.";
+    });
+
+    renderAll();
+    renderComments();
+    typeLoop();
   </script>
 </body>
 </html>
