@@ -175,7 +175,6 @@
       }
     }
 
-    /* Preloader */
     .preloader {
       position: fixed;
       inset: 0;
@@ -221,7 +220,6 @@
       font-size: 0.9rem;
     }
 
-    /* Floating Pill Navbar */
     .nav-wrapper {
       position: sticky;
       top: 18px;
@@ -280,7 +278,6 @@
       background: var(--blue);
     }
 
-    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -407,7 +404,6 @@
       transform: translateY(-2px);
     }
 
-    /* Lanyard ID Card */
     .lanyard-wrap {
       display: flex;
       flex-direction: column;
@@ -1002,7 +998,6 @@
       font-size: 0.82rem;
     }
 
-    /* Live Web Editor Drawer */
     .editor-backdrop {
       position: fixed;
       inset: 0;
@@ -1148,7 +1143,6 @@
     </nav>
   </div>
 
-  <!-- Live Web Editor Drawer -->
   <div class="editor-backdrop" id="editorBackdrop"></div>
   <aside class="editor-drawer" id="editorDrawer" aria-label="Editor Portofolio">
     <div class="editor-header">
@@ -1286,15 +1280,15 @@
           <div class="player-top">
             <div class="cover-box" id="trackCover">♪</div>
             <div style="flex: 1;">
-              <strong id="trackTitle">Midnight Coding</strong>
-              <div style="color: var(--text-sub); font-size: 0.88rem;" id="trackArtist">NgodingTime</div>
+              <strong id="trackTitle">Jatuh Suka</strong>
+              <div style="color: var(--text-sub); font-size: 0.88rem;" id="trackArtist">Playlist</div>
               <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
                 <button type="button" class="btn btn-primary" style="padding: 6px 14px;" id="playPauseBtn">▶ Play</button>
-                <span style="font-size: 0.85rem; color: var(--text-sub);" id="trackTime">00:00 / 03:20</span>
+                <span style="font-size: 0.85rem; color: var(--text-sub);" id="trackTime">00:00 / 03:49</span>
               </div>
             </div>
           </div>
-          <input type="range" min="0" max="100" value="25" class="seek-bar" id="seekBar" />
+          <input type="range" min="0" max="100" value="0" class="seek-bar" id="seekBar" />
           <div class="track-items" id="trackList"></div>
         </div>
       </div>
@@ -1464,9 +1458,18 @@
       music: {
         desc: "Musik yang menemani proses saya mengubah ide menjadi sesuatu yang nyata. Daftar lagu favorit saat ngoding.",
         tracks: [
-          { title: "Midnight Coding", artist: "Lo-Fi Session", duration: "03:20" },
-          { title: "Late Night Build", artist: "Synth Focus", duration: "04:05" },
-          { title: "Ship It Fast", artist: "Night Drive", duration: "02:58" }
+          {
+            title: "Jatuh Suka",
+            artist: "Playlist",
+            duration: "03:49",
+            src: "assets/audio/jatuh-suka.mp3"
+          },
+          {
+            title: "Biarkan Berlalu",
+            artist: "Playlist",
+            duration: "04:49",
+            src: "assets/audio/biarkan-berlalu.mp3"
+          }
         ]
       },
       projects: [
@@ -1558,6 +1561,53 @@
     let charIdx = 0;
     let deleting = false;
     let typingTimer = null;
+
+    const audioPlayer = new Audio();
+    audioPlayer.preload = "metadata";
+
+    function formatSec(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function loadTrack(idx, autoPlay = false) {
+      const tracks = PORTFOLIO_DATA.music.tracks || [];
+      if (!tracks.length) return;
+      activeTrackIdx = ((idx % tracks.length) + tracks.length) % tracks.length;
+      const cur = tracks[activeTrackIdx];
+      audioPlayer.src = cur.src || "";
+      document.getElementById("seekBar").value = 0;
+      renderTracks();
+      if (autoPlay && cur.src) {
+        audioPlayer.play().then(() => {
+          isPlaying = true;
+          document.getElementById("playPauseBtn").textContent = "❚❚ Pause";
+        }).catch(() => {});
+      }
+    }
+
+    audioPlayer.addEventListener("timeupdate", () => {
+      const cur = PORTFOLIO_DATA.music.tracks[activeTrackIdx];
+      const totalText = Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0
+        ? formatSec(audioPlayer.duration)
+        : (cur?.duration || "00:00");
+      document.getElementById("trackTime").textContent = `${formatSec(audioPlayer.currentTime)} / ${totalText}`;
+      if (audioPlayer.duration > 0) {
+        document.getElementById("seekBar").value = ((audioPlayer.currentTime / audioPlayer.duration) * 100).toFixed(1);
+      }
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      loadTrack(activeTrackIdx + 1, true);
+    });
+
+    document.getElementById("seekBar").addEventListener("input", (e) => {
+      if (audioPlayer.duration > 0) {
+        audioPlayer.currentTime = (Number(e.target.value) / 100) * audioPlayer.duration;
+      }
+    });
 
     function renderAll() {
       document.title = PORTFOLIO_DATA.siteTitle;
@@ -1730,19 +1780,15 @@
       const cur = tracks[activeTrackIdx];
       document.getElementById("trackTitle").textContent = cur.title;
       document.getElementById("trackArtist").textContent = cur.artist;
-      document.getElementById("trackTime").textContent = `00:45 / ${cur.duration}`;
+      document.getElementById("trackTime").textContent = `${formatSec(audioPlayer.currentTime)} / ${cur.duration}`;
 
       document.querySelectorAll(".track-row").forEach((row) => {
         row.addEventListener("click", () => {
-          activeTrackIdx = Number(row.dataset.idx);
-          isPlaying = true;
-          document.getElementById("playPauseBtn").textContent = "❚❚ Pause";
-          renderTracks();
+          loadTrack(Number(row.dataset.idx), true);
         });
       });
     }
 
-    // Preloader + Entrance
     const preloader = document.getElementById("preloader");
     const preloaderNum = document.getElementById("preloaderNum");
     const preloaderFill = document.getElementById("preloaderFill");
@@ -1827,8 +1873,20 @@
     });
 
     document.getElementById("playPauseBtn").addEventListener("click", () => {
-      isPlaying = !isPlaying;
-      document.getElementById("playPauseBtn").textContent = isPlaying ? "❚❚ Pause" : "▶ Play";
+      const cur = PORTFOLIO_DATA.music.tracks[activeTrackIdx];
+      if (!audioPlayer.src && cur?.src) {
+        audioPlayer.src = cur.src;
+      }
+      if (audioPlayer.paused) {
+        audioPlayer.play().then(() => {
+          isPlaying = true;
+          document.getElementById("playPauseBtn").textContent = "❚❚ Pause";
+        }).catch(() => {});
+      } else {
+        audioPlayer.pause();
+        isPlaying = false;
+        document.getElementById("playPauseBtn").textContent = "▶ Play";
+      }
     });
 
     document.querySelectorAll(".tab-pill").forEach((pill) => {
@@ -1878,7 +1936,6 @@
       renderComments();
     });
 
-    // Live Web Editor Controls
     const editorDrawer = document.getElementById("editorDrawer");
     const editorBackdrop = document.getElementById("editorBackdrop");
     const editorStatus = document.getElementById("editorStatus");
@@ -1955,6 +2012,7 @@
     document.getElementById("resetDefaultBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       PORTFOLIO_DATA = structuredClone(DEFAULT_PORTFOLIO_DATA);
+      loadTrack(0, false);
       fillEditorInputs();
       renderAll();
       typeLoop();
@@ -1989,6 +2047,7 @@
     });
 
     renderAll();
+    loadTrack(0, false);
     renderComments();
     typeLoop();
   </script>
